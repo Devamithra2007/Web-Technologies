@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Admission Form</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef4fb;
+    color: #222;
+}
+
+header {
+    background: #174a7c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin: 8px 0 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.media {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.media img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #174a7c;
+}
+
+.media video {
+    width: 250px;
+    max-width: 100%;
+    margin: 10px;
+}
+
+.media audio {
+    width: 250px;
+    max-width: 100%;
+}
+
+fieldset {
+    border: 2px solid #174a7c;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+}
+
+legend {
+    color: #174a7c;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+input[type="email"] {
+    border-left: 4px solid #174a7c;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #174a7c;
+    box-shadow: 0 0 5px #9dbddd;
+}
+
+.options {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.options label {
+    font-weight: normal;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 5px;
+}
+
+.buttons {
+    text-align: center;
+}
+
+button {
+    background: #174a7c;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #28649b;
+}
+
+.required {
+    color: red;
+}
+
+fieldset p {
+    margin: 8px 0;
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .options {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
+footer {
+    text-align: center;
+    background: #174a7c;
+    color: white;
+    padding: 15px;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Admission Form</h1>
+    <p>College Online Admission Portal</p>
+</header>
+
+<div class="container">
+
+    <div class="media">
+        <img src="https://via.placeholder.com/120" alt="College Logo">
+
+        <h2>Welcome to Our College</h2>
+
+        <video controls>
+            <source src="college-introduction.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+
+        <br>
+
+        <audio controls>
+            <source src="college-audio.mp3" type="audio/mpeg">
+            Your browser does not support audio.
+        </audio>
+    </div>
+
+    <form>
+
+        <fieldset>
+            <legend>Personal Information</legend>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="name">
+                        Full Name <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="dob"
+                        name="dob">
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+
+                    <div class="options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="male">
+                            Male
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="gender"
+                                value="other">
+                            Other
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Student Photo</label>
+
+                    <input
+                        type="file"
+                        id="photo"
+                        name="photo"
+                        accept="image/*">
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Contact Information</legend>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="student@example.com"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter mobile number"
+                        pattern="[0-9]{10}">
+                </div>
+
+                <div class="field full">
+                    <label for="address">Address</label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="3"
+                        placeholder="Enter your address"></textarea>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Academic Information</legend>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="course">Select Course</label>
+
+                    <select id="course" name="course">
+                        <option value="">-- Select Course --</option>
+                        <option value="bca">BCA</option>
+                        <option value="bsc">B.Sc Computer Science</option>
+                        <option value="bcom">B.Com</option>
+                        <option value="ba">B.A</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="marks">Percentage</label>
+
+                    <input
+                        type="number"
+                        id="marks"
+                        name="marks"
+                        min="0"
+                        max="100"
+                        placeholder="0 - 100">
+                </div>
+
+                <div class="field">
+                    <label for="joining">Preferred Joining Month</label>
+
+                    <input
+                        type="month"
+                        id="joining"
+                        name="joining">
+                </div>
+
+                <div class="field">
+                    <label for="website">Previous School Website</label>
+
+                    <input
+                        type="url"
+                        id="website"
+                        name="website"
+                        placeholder="https://example.com">
+                </div>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Additional Information</legend>
+
+            <p><b>Facilities Required:</b></p>
+
+            <div class="options">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="facility"
+                        value="hostel">
+                    Hostel
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="facility"
+                        value="transport">
+                    Transport
+                </label>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        name="facility"
+                        value="library">
+                    Library
+                </label>
+
+            </div>
+
+            <p>
+                <label>
+                    <input type="checkbox" required>
+                    I agree to the admission terms and conditions.
+                </label>
+            </p>
+
+        </fieldset>
+
+        <div class="buttons">
+
+            <button type="submit">
+                Submit Application
+            </button>
+
+            <button type="reset">
+                Reset Form
+            </button>
+
+        </div>
+
+    </form>
+</div>
+
+<footer>
+    Student Admission Portal &copy; 2026
+</footer>
+
+</body>
+</html>

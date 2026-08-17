@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StyleHub - Fashion Store</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5f2;
+    color: #333;
+}
+
+header {
+    background: #222;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 8px;
+}
+
+nav a:hover {
+    color: #f4a261;
+    border-bottom: 2px solid #f4a261;
+}
+
+.hero {
+    min-height: 420px;
+    background: linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1445205170230-053b83016050")
+    center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    animation: slideDown 1.5s ease;
+}
+
+.hero h1 {
+    font-size: 50px;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 3px 3px 6px #000;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #e76f51;
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 25px;
+    border: 2px solid #e76f51;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: transparent;
+    color: white;
+    transform: scale(1.08);
+}
+
+section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-title p {
+    color: #777;
+    margin-top: 8px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px #ddd;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 18px #bbb;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+}
+
+.price {
+    color: #e76f51;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.offer {
+    background: #222;
+    color: white;
+    border: 3px solid #e76f51;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    animation: pulse 2s infinite;
+}
+
+.offer h2 {
+    font-size: 32px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.offer p {
+    margin: 10px;
+}
+
+.highlight {
+    color: #e76f51;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.feature:hover {
+    border-color: #e76f51;
+    transform: scale(1.03);
+}
+
+.feature .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+@media (max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+    }
+
+    .products,
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">StyleHub</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Offers</a>
+        <a href="#">Contact</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>New Fashion</h1>
+        <p>Discover the latest trends and express your unique style.</p>
+        <a href="#" class="btn">Shop Now</a>
+    </div>
+</div>
+
+<section>
+    <div class="section-title">
+        <h2>Featured Collection</h2>
+        <p>Explore our latest fashion products</p>
+    </div>
+
+    <div class="products">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" alt="T Shirt">
+            <div class="card-content">
+                <h3>Classic T-Shirt</h3>
+                <p>Comfortable everyday wear</p>
+                <div class="price">₹799</div>
+                <a href="#" class="btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+            <div class="card-content">
+                <h3>Sports Shoes</h3>
+                <p>Stylish and comfortable</p>
+                <div class="price">₹1,999</div>
+                <a href="#" class="btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5" alt="Jacket">
+            <div class="card-content">
+                <h3>Leather Jacket</h3>
+                <p>Modern premium design</p>
+                <div class="price">₹2,499</div>
+                <a href="#" class="btn">Buy Now</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f" alt="Dress">
+            <div class="card-content">
+                <h3>Fashion Dress</h3>
+                <p>Elegant and trendy style</p>
+                <div class="price">₹1,599</div>
+                <a href="#" class="btn">Buy Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="offer">
+        <h2>MEGA FASHION SALE</h2>
+        <p>Get up to <span class="highlight">50% OFF</span> on selected products!</p>
+        <a href="#" class="btn">View Offers</a>
+    </div>
+</section>
+
+<section>
+    <div class="section-title">
+        <h2>Why Choose Us?</h2>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Get your products delivered quickly.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Secure Payment</h3>
+            <p>Your payment information is safe.</p>
+        </div>
+
+        <div class="feature">
+            <div class="icon">↩️</div>
+            <h3>Easy Returns</h3>
+            <p>Simple and convenient return policy.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 StyleHub Fashion Store</p>
+    <p>Follow us for the latest fashion trends</p>
+</footer>
+
+</body>
+</html>
